@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Replacer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f7ff;color:#172b4d}
+header{background:#1264df;color:white;padding:22px;text-align:center}
+.container{max-width:600px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #dce6f5}
+h2{color:#1264df}
+.upload{border:2px dashed #3985ef;padding:25px;text-align:center;border-radius:12px}
+input{width:100%;margin-top:15px}
+button{background:#1264df;color:white;border:0;padding:15px;border-radius:10px;width:100%;font-size:16px;margin-top:15px}
+button:disabled{opacity:.6}
+#status{margin-top:15px;color:#1264df;text-align:center}
+small{color:#60738d}
+</style>
+</head>
+<body>
+<header>
+<h1>AI Video Replacer</h1>
+<p>Replace a person in your video</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>1. Upload Video</h2>
+<div class="upload">
+Select your video
+<input type="file" id="video" accept="video/*">
+<small>Maximum duration: 30 seconds</small>
+</div>
+</div>
+<div class="card">
+<h2>2. Replacement Photo</h2>
+<div class="upload">
+Select replacement person
+<input type="file" id="photo" accept="image/*">
+</div>
+</div>
+<div class="card">
+<h2>3. Output Settings</h2>
+<p>Quality: 1080p</p>
+<p>Body movement: Preserve original</p>
+<button onclick="start()">Start Replacement</button>
+<p id="status"></p>
+</div>
+</div>
+<script>
+function start(){
+let v=document.getElementById('video').files[0];
+let p=document.getElementById('photo').files[0];
+let s=document.getElementById('status');
+if(!v||!p){s.innerText="Please upload a video and a photo.";return;}
+let url=URL.createObjectURL(v);
+let el=document.createElement('video');
+el.preload='metadata';
+el.onloadedmetadata=()=>{
+URL.revokeObjectURL(url);
+if(el.duration>30){s.innerText="Video must be 30 seconds or less.";return;}
+s.innerText="Files selected! AI processing service needs to be connected.";
+};
+el.onerror=()=>{s.innerText="Could not read video. Try another file.";};
+el.src=url;
+}
+</script>
+</body>
+</html>
